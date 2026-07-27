@@ -1,0 +1,108 @@
+$engine: 3
+$onesync: on
+name: Delfzijl | HexTactics
+version: 1.0.0
+author: Jv420 / HexTactics
+description: Nederlandse ESX Legacy 1.13.5 server met ox-systemen, open-source basis en Tuff-brandingintegratie.
+
+tasks:
+  # Database eerst, zodat een fout vroeg zichtbaar wordt.
+  - action: connect_database
+
+  # Standaard Cfx-resources.
+  - action: download_github
+    src: https://github.com/citizenfx/cfx-server-data
+    ref: master
+    subpath: resources
+    dest: ./resources/[cfx-default]
+
+  - action: remove_path
+    path: ./resources/[cfx-default]/[gameplay]/chat
+
+  # ESX Legacy 1.13.5 en database.
+  - action: download_github
+    src: https://github.com/esx-framework/esx_core
+    ref: 1.13.5
+    dest: ./tmp/esx-core
+
+  - action: query_database
+    file: ./tmp/esx-core/[SQL]/legacy.sql
+
+  - action: move_path
+    src: ./tmp/esx-core/[core]
+    dest: ./resources/[core]
+
+  - action: download_github
+    src: https://github.com/esx-framework/ESX-Legacy-Addons
+    ref: main
+    dest: ./tmp/esx-addons
+
+  - action: move_path
+    src: ./tmp/esx-addons/[esx_addons]
+    dest: ./resources/[esx_addons]
+
+  # Overextended/OX releasebestanden.
+  - action: download_file
+    path: ./tmp/oxmysql.zip
+    url: https://github.com/overextended/oxmysql/releases/latest/download/oxmysql.zip
+  - action: unzip
+    src: ./tmp/oxmysql.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    path: ./tmp/ox_lib.zip
+    url: https://github.com/overextended/ox_lib/releases/latest/download/ox_lib.zip
+  - action: unzip
+    src: ./tmp/ox_lib.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    path: ./tmp/ox_target.zip
+    url: https://github.com/overextended/ox_target/releases/latest/download/ox_target.zip
+  - action: unzip
+    src: ./tmp/ox_target.zip
+    dest: ./resources/[standalone]
+
+  - action: download_file
+    path: ./tmp/ox_inventory.zip
+    url: https://github.com/overextended/ox_inventory/releases/latest/download/ox_inventory.zip
+  - action: unzip
+    src: ./tmp/ox_inventory.zip
+    dest: ./resources/[standalone]
+
+  # Relevante gratis/open-source standalone resources.
+  - action: download_github
+    src: https://github.com/AvarianKnight/pma-voice
+    ref: main
+    dest: ./resources/[standalone]/pma-voice
+
+  - action: download_github
+    src: https://github.com/Bob74/bob74_ipl
+    ref: master
+    dest: ./resources/[standalone]/bob74_ipl
+
+  # Eigen Delfzijl | HexTactics configuratie en veilige bootstrap.
+  - action: download_github
+    src: https://github.com/Jv420/ht-deploy
+    ref: main
+    subpath: files
+    dest: ./tmp/ht-deploy-files
+
+  - action: move_path
+    src: ./tmp/ht-deploy-files/server.cfg
+    dest: ./server.cfg
+
+  - action: move_path
+    src: ./tmp/ht-deploy-files/config
+    dest: ./config
+
+  - action: move_path
+    src: ./tmp/ht-deploy-files/resources/[hextactics]
+    dest: ./resources/[hextactics]
+
+  - action: move_path
+    src: ./tmp/ht-deploy-files/resources/[tuff]
+    dest: ./resources/[tuff]
+
+  - action: remove_path
+    path: ./tmp

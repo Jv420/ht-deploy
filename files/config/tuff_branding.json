@@ -1,0 +1,17 @@
+{
+  "brandName": "Delfzijl | HexTactics",
+  "shortName": "Delfzijl",
+  "tagline": "Nederlandse Roleplay",
+  "primaryColor": "#7C3AED",
+  "accentColor": "#22D3EE",
+  "backgroundColor": "#070A12",
+  "textColor": "#F8FAFC",
+  "website": "https://delfzijl-rp.tebex.store",
+  "discord": "https://discord.gg/cnbhkHphay",
+  "serverName": "Delfzijl | HexTactics",
+  "loadingMessages": [
+    "Delfzijl wordt geladen...",
+    "HexTactics-systemen worden gestart...",
+    "Voertuigen, banen en hulpdiensten worden voorbereid..."
+  ]
+}

@@ -1,0 +1,10 @@
+server.cfg
+*.log
+cache/
+txData/
+.env
+.env.*
+!*.env.example
+*.zip
+*.rar
+*.7z
